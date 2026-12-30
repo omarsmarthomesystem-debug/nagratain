@@ -36,12 +36,12 @@ a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
 #street{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;cursor:grab}
 #street:active{cursor:grabbing}
-.top{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,5vw,80px);transition:color .5s}
+.top.mast{position:absolute;inset:0 0 auto;padding:20px clamp(18px,5vw,80px);transition:color .5s}
 .logo{font:400 34px/1 var(--say);text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo svg{width:30px;height:30px;overflow:visible}
 .k{margin-inline-start:-.13em}
-.top nav{display:flex;gap:clamp(16px,2.4vw,34px)}
-.top nav a{font-weight:700;text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.top .sections{display:flex;gap:clamp(16px,2.4vw,34px)}
+.top .sections a{font-weight:700;text-decoration:none;padding:10px 0}.top .sections a:hover{text-decoration:underline}
 
 /* the three stops on the street */
 .stop{position:relative;z-index:2;height:100vh;height:100svh;pointer-events:none;padding:0 clamp(18px,5vw,80px);display:flex;align-items:center;transition:color .5s}
@@ -148,7 +148,7 @@ svg.wa{width:1em;height:1em;vertical-align:-.14em;margin-inline-end:.3em;display
 footer p a{display:inline-flex;min-height:44px;align-items:center}footer p a[dir]{display:flex;width:max-content;margin:auto}
 .nogl #street{display:none}.nogl .stop{height:auto;padding-block:120px 40px}.nogl .stop+.stop,.nogl .needs{margin-top:0}
 @media (max-width:760px),(max-aspect-ratio:95/100){
-  .top{padding-block:14px}.top nav a:not(:last-child):not([href="#scratch"]){display:none}
+  .top.mast{padding-block:14px}.top .sections{display:none}
   .stop{align-items:flex-start;padding-top:82px}.words{width:100%}
   h1{font-size:clamp(50px,15.4vw,104px)}.stop h2{font-size:clamp(42px,12vw,84px)}
   .stop p{margin-top:8px;line-height:1.4}form{margin-top:10px;gap:14px 18px;flex-wrap:nowrap}
@@ -172,15 +172,64 @@ footer p a{display:inline-flex;min-height:44px;align-items:center}footer p a[dir
   .piece:not(.full) .cap{padding-inline:clamp(18px,3vw,44px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.mast{display:flex;align-items:center;gap:clamp(12px,2.4vw,34px);position:relative;z-index:6}
+.mast .logo{margin-inline-end:auto;min-height:44px}
+.mast .talk{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;text-decoration:none}
+.mast .talk:hover{text-decoration:underline}
+@media(max-width:480px){
+  .mast{gap:9px;padding-inline:14px;font-size:18px}
+  .mast .logo{font-size:26px;gap:6px}.mast .logo svg{width:23px;height:23px}
+}
+.clicks{position:relative;flex:none;color:var(--ink);font:700 20px/1.3 Zain,"Segoe UI",Tahoma,sans-serif}
+.clicks button{display:block;border:0;padding:0 0 5px;background:#8f1a10;color:white;cursor:pointer;font:400 23px/1 var(--say);border-radius:46% 54% 50% 50%/58% 56% 44% 42%}
+.clicks span{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--red);border-radius:inherit;box-shadow:inset 0 3px #f0685a;height:44px;padding:0 17px}
+.clicks button:is(:active,[aria-expanded=true]) span{transform:translateY(4px)}
+.clicks svg{width:29px;height:28px;overflow:visible}
+.clicks .rays{opacity:0}
+.clicks [aria-expanded=true] .smile{fill:var(--sun);transform:translateY(1px)}
+.clicks nav{position:absolute;inset-inline-end:0;top:calc(100% + 12px);width:min(372px,calc(100vw - 36px));background:var(--paper);border:3px solid;border-radius:24px;padding:8px;box-shadow:0 5px var(--ink)}
+.clicks nav:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:calc(100dvh - 114px);overflow:auto}
+.clicks a{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;min-height:50px;border-radius:15px;text-align:center}
+.clicks a:is(:hover,:focus-visible){background:#8fd9c4}
+.clicks a[aria-current]{background:var(--sun);font-weight:800}
+.clicks a[aria-current]::before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 40%,57% 55%,40% 100%)}
+.clicks :focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.clicks button:focus-visible{outline-color:var(--ink)}
+.night .clicks button:focus-visible,.dark-bar .clicks button:focus-visible{outline-color:white}
+@media(max-width:480px){
+  .clicks{font-size:clamp(16px,4.7vw,20px)}.clicks button{font-size:19px}.clicks span{padding:0 11px;gap:4px}
+  .clicks svg{width:24px}.clicks a{min-height:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .clicks span{transition:transform 80ms}
+  .clicks [aria-expanded=true] circle{animation:tap-dot .24s}
+  .clicks [aria-expanded=true] circle+circle{animation-delay:75ms}
+  .clicks [aria-expanded=true] .rays{animation:tap-rays .3s 65ms}
+  .clicks nav:not([hidden]){transform-origin:15% top;animation:tap-drop .21s ease-out}
+  @keyframes tap-dot{35%{transform:translateY(-6px)}75%{transform:translateY(2px)}}
+  @keyframes tap-rays{30%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+  @keyframes tap-drop{from{transform:translateY(-12px) scale(.86)}70%{transform:translateY(3px) scale(1.01)}}
+}
+@media(max-width:1050px){.top .sections{display:none}}
 </style>
 </head>
 <body>
 <canvas id="street" role="img" aria-label="شارع مرسوم ثلاثي الأبعاد: محل عليه الاسم اللي تكتبه وجنبه موقعه على جوال، ثم متجر، ثم مبنى أدراج مرتبة"></canvas>
-<header class="top">
+<header class="top mast">
   <a class="logo" href="#top"><span data-brand></span>
     <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M12 11 27 17l-6.4 2.2L18 26Z" fill="currentColor"/><path d="M6 9 2 6M10 5 8 0M4 15H0" stroke="var(--red)" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg></a>
-  <nav aria-label="أقسام الصفحة"><a href="#needs">وش نسوي</a><a href="#scratch">من الصفر</a><a href="#how">كيف نشتغل</a><a href="#erp">أنظمة الإدارة</a><a href="#work" data-work hidden>من تصميمنا</a><a href="#talk">كلمنا</a></nav>
+  <nav class="sections" aria-label="أقسام الصفحة"><a href="#needs">وش نسوي</a><a href="#how">كيف نشتغل</a><a href="#erp">أنظمة الإدارة</a><a href="#work" data-work hidden>من تصميمنا</a></nav><a class="talk" href="#talk">كلمنا</a>
+<div class="clicks">
+<button type="button" aria-label="القائمة" aria-expanded="false" aria-controls="site-links"><span>
+<svg viewBox="0 0 32 28" aria-hidden="true" fill="currentColor">
+<circle cx="21" cy="9" r="3.3"/><circle cx="11" cy="9" r="3.3"/>
+<g stroke="var(--sun)" stroke-linecap="round" fill="none">
+<path class="smile" d="M3 15 Q4 22 16 22 Q28 22 29 15" stroke-width="4"/>
+<path class="rays" d="M6 3 2 -1M15 1V-5M25 3 29 -1" stroke-width="3"/></g></svg>القائمة</span></button>
+<nav id="site-links" aria-label="صفحات الموقع" hidden><a href="#top" aria-current="page">الرئيسية</a><a href="websites.html">المواقع</a><a href="stores.html">المتاجر</a><a href="apps.html">التطبيقات</a><a href="systems.html">أنظمة الإدارة</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a><a href="order.html">اطلب مشروعك</a></nav>
+</div>
 </header>
+<script defer src="menu.js"></script>
 <main id="top">
   <section class="stop">
     <div class="words">
