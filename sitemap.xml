@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nagratain.com/</loc></url>
-  <url><loc>https://nagratain.com/privacy.html</loc></url>
+  <url><loc>https://nagratain.com/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/websites.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/stores.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/apps.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/systems.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/about.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/contact.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://nagratain.com/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
