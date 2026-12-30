@@ -1,0 +1,85 @@
+:root{--ink:#143f35;--pg:#f1ddd5;--paper:#fdf7f3}
+*{box-sizing:border-box;margin:0}
+body{font:400 23px/1.6 "Markazi Text",serif;color:var(--ink);background:var(--pg);transition:background-color .28s}
+a{color:inherit}ul{list-style:none;padding:0}
+h1,h2,h3,.brand{font-family:Gulzar,serif;font-weight:400;line-height:2.1}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:12px;top:8px;background:#fff;padding:4px 14px;z-index:9}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1240px;margin:auto;padding:14px 40px 0}
+header nav{display:contents}
+header ul{display:flex;gap:52px}header ul:first-child{justify-content:flex-start}header ul:last-child{justify-content:flex-end}
+header li a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}header li a:hover{border-color:currentColor}
+.brand{font-size:34px;text-decoration:none;text-align:center;line-height:1.9;padding-inline:20px}
+.rule{display:block;margin-inline:auto;max-width:100%}
+
+.hero{position:relative;max-width:1360px;margin:8px auto 0;height:min(880px,calc(100vh - 118px));min-height:640px;display:grid;grid-template-columns:1fr min(38vw,540px) 1fr;align-items:center;text-align:center;background:linear-gradient(#dfc0b2,#e2c3b4 30%,#e5cabd 45%,#ead5cb 56%,#ebdad0 66%,#edddd5 78%,#ebd9d0 88%,#ede0d9)}
+.hero>.fr{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero h1{display:contents}
+.hero h1 span{font-size:clamp(84px,12.4vw,200px);line-height:1.9;grid-row:1}
+.hero h1 span:last-child{grid-column:3}
+.hero h1 span:first-child{grid-column:1}
+.hero picture{grid-column:2;grid-row:1;align-self:stretch;position:relative;width:calc(min(880px,max(640px,100vh - 118px))*.8);justify-self:center}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.hero p{position:absolute;bottom:74px;width:25%;font-size:25px;line-height:1.5}.hero p.a{right:6.5%}.hero p.b{left:6.5%}
+.hero p a{text-underline-offset:7px}
+
+.pick{max-width:1240px;margin:auto;padding:110px 40px 0;text-align:center}
+h2{font-size:54px}.sub{max-width:34em;margin:0 auto}
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;max-width:1000px;margin:30px auto 18px;border:0;padding:0}
+.notes button{all:unset;cursor:pointer;font-size:28px;padding:6px 4px;min-height:44px;box-sizing:border-box;border-bottom:2px solid transparent;line-height:1.3}
+.notes button:hover{border-color:currentColor}
+.notes button[aria-pressed=true]{background:var(--ink);color:var(--pg);padding-inline:14px;margin-inline:-10px}
+.notes button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.say{min-height:2em;font-weight:600}.say button{font:inherit;font-weight:400;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;text-underline-offset:5px;padding:6px 10px}
+/* the labels sit edge to edge, like an uncut printer's sheet */
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;background:var(--paper);padding:14px}
+.lab{position:relative;display:block;aspect-ratio:4/5;color:var(--li);background:var(--lb);text-decoration:none;transition:background-color .25s,color .25s;text-align:center}
+.lab svg{position:absolute;inset:0;width:100%;height:100%}
+.lab h3{position:absolute;inset-inline:12%;top:53.5%;font-size:clamp(30px,3.6vw,52px);line-height:1.9}
+.lab p{position:absolute;inset-inline:17%;bottom:12.5%;font-size:23px;line-height:1.35}
+.lab.off{background:var(--paper);color:#6f5d58}
+.lab:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em}
+.lab:focus-visible{outline:4px solid var(--ink);outline-offset:-4px;z-index:1}
+
+.wear{max-width:1240px;margin:auto;padding:110px 40px;text-align:center}
+.wear .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:30px}
+.wear h3{font-size:34px;line-height:2}
+footer{text-align:center;background:var(--ink);color:#fbeee8;padding:44px 24px 40px}footer .brand{display:block;font-size:38px}
+
+/* perfume page */
+.pf{max-width:1360px;margin:auto;padding:26px 40px 90px;text-align:center}
+.pf h1{font-size:clamp(50px,5.6vw,84px);line-height:2.05}
+.pf .line{font-size:28px;margin-top:-18px}
+.pf .three{display:grid;grid-template-columns:1fr 480px 1fr;gap:64px;align-items:center;margin-top:18px}
+.pf figure{position:relative;aspect-ratio:4/5}.pf figure img{width:100%;height:100%;object-fit:cover;display:block}
+.pf figure svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac)}
+.pyr div+div{margin-top:20px;padding-top:20px;border-top:1px solid currentColor}
+.pyr h2,.ord h2{font:600 23px/1.4 "Markazi Text"}.pyr b{display:block;font:400 32px/1.9 Gulzar}.pyr small{font-size:20px;display:block}
+.txt p+p{margin-top:16px}
+.ord{max-width:820px;margin:64px auto 0;position:relative;padding:70px 90px;background:var(--paper)}
+.ord>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ac);pointer-events:none}
+.ord fieldset{border:0;padding:0;display:flex;justify-content:center;gap:16px 40px;flex-wrap:wrap}
+.ord label{cursor:pointer;padding:6px 0}
+.ord input[type=radio],.ord input[type=checkbox]{accent-color:var(--ink);width:20px;height:20px;vertical-align:-3px;margin-inline-end:8px}
+.tot{font-size:42px;font-weight:600;line-height:1.3;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:start}
+.two input{width:100%;font:inherit;color:inherit;border:0;border-bottom:1px solid currentColor;background:none;padding:6px 2px;min-height:48px;border-radius:0}
+.two [aria-invalid=true]{border-bottom:3px solid #8f1230}.er{color:#8f1230;font-size:20px;min-height:1.6em;display:block}
+.ord button{font:600 26px/1 "Markazi Text";background:var(--ink);color:#fff;border:0;padding:19px 52px;cursor:pointer;margin-top:8px;border-radius:0}.ord button:hover{background:#0c2b24}
+.ok{font-size:28px;font-weight:600;margin-top:18px}
+.np{display:flex;justify-content:space-between;max-width:820px;margin:34px auto 0}.np a{text-underline-offset:7px;padding:8px 0}
+
+@media(max-width:1000px){.pf .three{grid-template-columns:1fr;gap:34px}.pf figure{width:min(100%,460px);margin:auto;grid-row:1}.lab p{font-size:20px;inset-inline:15%}}
+@media(max-width:760px){
+header{grid-template-columns:1fr 1fr;padding:6px 20px 0}.brand{grid-column:1/-1;grid-row:1;font-size:30px}header ul{gap:22px;font-size:21px}header li a{white-space:nowrap}
+.hero{margin:6px 12px 0;height:auto;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;padding:26px 24px 48px}
+.hero h1 span{font-size:76px;line-height:1.75;grid-row:1}.hero h1 span:last-child{grid-column:2}
+.hero picture{grid-column:1/-1;grid-row:2;width:min(100%,460px);height:auto;aspect-ratio:4/5}.hero{background:#ead3c8}.hero img{-webkit-mask:radial-gradient(closest-side,#000 76%,transparent);mask:radial-gradient(closest-side,#000 76%,transparent)}
+.hero p{position:static;width:auto;grid-column:1/-1;padding-inline:20px;font-size:23px}.hero p.b{margin-top:8px}
+.pick{padding:70px 12px 0}h2{font-size:40px}.notes{gap:0 22px}.notes button{font-size:25px}
+.sheet{grid-template-columns:1fr 1fr;padding:6px}.lab{aspect-ratio:3/4.7}.lab h3{font-size:26px;top:44%;inset-inline:8%}.lab p{font-size:18px;line-height:1.25;bottom:13%;inset-inline:16%}
+.wear{padding:70px 24px}.wear .tri{grid-template-columns:1fr;gap:18px}
+.pf{padding:0 16px 60px}.ord{padding:64px 38px}.two{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pf .fig svg{z-index:1;pointer-events:none}

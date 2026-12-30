@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مجمع أناة الطبي</title>
+<meta name="description" content="مجمع عيادات في الدمام: أسنان، أطفال، جلدية، نساء وولادة، باطنية، عيون، عظام وطب أسرة. اختر العيادة والطبيب والموعد.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 30V16a13 13 0 0 1 26 0v14z' fill='%230b5c80'/%3E%3Ccircle cx='16' cy='17' r='6' fill='%23ffc46b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">إلى المحتوى</a>
+<header>
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 30V16a13 13 0 0 1 26 0v14z" fill="#0b5c80"/><circle cx="16" cy="17" r="6" fill="#ffc46b"/></svg><span><b>أناة</b> مجمع طبي</span></a>
+  <nav aria-label="القائمة الرئيسية"><a href="#clinics">العيادات</a><a href="#before">قبل الزيارة</a><a href="#hours">الدوام</a></nav>
+  <button type="button" id="big" aria-pressed="false">كبّر الخط</button>
+  <a class="btn" href="#book">احجز موعد</a>
+</header>
+<main id="main">
+<div id="home-view">
+  <div class="hero">
+    <div><h1>خذ وقتك مع الطبيب</h1><p>مجمع عيادات في الدمام للكبار والصغار. اختر العيادة، ثم الطبيب، ثم الوقت اللي يناسبك.</p><a class="btn lg" href="#book">احجز موعد</a></div>
+    <img src="room.webp" width="1200" height="800" alt="صالة انتظار هادية: كنبة فاتحة داخل قوس أزرق، ونبتة، وشمس داخلة من النوافذ">
+  </div>
+  <section id="clinics"><h2>وش العيادة اللي تحتاجها؟</h2><ul class="cl"></ul>
+    <p class="hint">ما أنت متأكد؟ <a href="#book-doctor" data-c="family">ابدأ بطب الأسرة</a>، والطبيب يوجّهك للعيادة المناسبة.</p></section>
+  <div class="sos"><p><b>الحالة الطارئة ما تنتظر موعد.</b> ألم في الصدر، صعوبة تنفّس، أو نزيف ما يوقف:</p><strong>اتصل بالهلال الأحمر ٩٩٧</strong></div>
+  <section id="before" class="split"><h2>قبل الزيارة</h2><ul class="ck">
+    <li><b>الهوية وبطاقة التأمين</b> إذا عندك تأمين.</li>
+    <li><b>أدويتك</b>، أو صورة واضحة للعلب.</li>
+    <li><b>التحاليل والأشعة السابقة</b>، حتى لو كانت قديمة.</li>
+    <li><b>سجل التطعيمات</b> إذا الموعد لطفل.</li>
+    <li><b>أسئلتك مكتوبة</b>، عشان ما تنسى شي وأنت عند الطبيب.</li>
+    <li><b>لا توقف دواء ولا تصوم</b> إلا إذا طلب منك الطبيب.</li></ul></section>
+  <section id="hours" class="split"><h2>الدوام</h2><dl>
+    <div><dt>السبت إلى الخميس، صباحًا</dt><dd>٩:٠٠ إلى ١:٠٠</dd></div>
+    <div><dt>السبت إلى الخميس، مساءً</dt><dd>٤:٠٠ إلى ٩:٠٠</dd></div>
+    <div><dt>الجمعة</dt><dd>مقفل</dd></div></dl></section>
+</div>
+<div id="book-view" hidden>
+  <div class="flow"><ol class="steps" aria-label="خطوات الحجز"></ol><div id="step"></div></div>
+  <aside aria-label="ملخص الموعد"><h2>موعدك</h2><dl id="sum"></dl></aside>
+</div>
+</main>
+<footer><b>مجمع أناة الطبي</b><span>الدمام</span><span>التواصل من <a href="#book">نموذج الحجز</a></span></footer>
+<script src="clinic.js"></script>
+</body></html>

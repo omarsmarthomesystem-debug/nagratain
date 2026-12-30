@@ -1,0 +1,129 @@
+:root{
+  --ink:#0e2f38; --sea:#0c4a63; --coral:#e4583f; --lime:#f1f1ec;
+  --ruqaa:"Aref Ruqaa","Diwan Thuluth","Traditional Arabic",serif;
+  --text:"Markazi Text","Sakkal Majalla","Geeza Pro",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--lime)}
+body{font:500 1.55rem/1.35 var(--text);color:var(--ink);-webkit-text-size-adjust:100%}
+.house{position:relative;overflow:hidden;overflow:clip}
+.wall{position:absolute;inset:0;overflow:hidden;z-index:0}
+.wall canvas{position:absolute;right:0;top:0;width:100%}
+main,.top,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--ruqaa);font-weight:700;color:var(--sea);line-height:1.25}
+h2{font-size:clamp(3.6rem,8vw,8.2rem);line-height:1.15}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--coral);outline-offset:4px;box-shadow:0 0 0 4px #fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;top:-6rem;right:1rem;z-index:9;background:var(--sea);color:#fff;padding:.6rem 1rem}
+.skip:focus{top:1rem}
+
+.top{position:absolute;top:0;right:0;left:0;padding:1.5rem 5vw;z-index:5}
+.top nav{display:flex;gap:2.2rem}
+.top a{text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
+.top a:hover{border-color:var(--coral)}
+
+/* البيت: كل قسم دور */
+.hero{height:max(112vh,980px);position:relative}
+.bay{position:absolute}
+#bay-hero{left:9vw;width:34vw;top:104px;bottom:110px}
+.hero h1{position:absolute;right:4.6vw;top:13vh;font-size:19.5vw;line-height:1.05;white-space:nowrap}
+.hero h1 span{display:block;font-size:.26em;font-weight:400;line-height:1;color:var(--ink);margin-bottom:-.8em}
+.lead{position:absolute;right:5vw;bottom:19vh;width:min(27rem,34vw)}
+.lead .hours{margin-top:.8rem;font-weight:700}
+.hint{position:absolute;left:calc(47vw + 1rem);bottom:20vh;font-weight:600;font-size:1.55rem;line-height:1.2;color:var(--sea);transition:opacity .5s}
+.hint.gone{opacity:0}
+
+.bay canvas{position:absolute;pointer-events:none}
+.pair{position:absolute}
+.room{position:absolute;inset:0;overflow:hidden}
+.room svg{width:100%;height:100%;display:block}
+.leaf{position:absolute;top:0;pointer-events:none;will-change:transform}
+.pair button{position:absolute;inset:0;background:none;border:0;padding:0;cursor:pointer;touch-action:pan-y;z-index:4}
+#bay-hero .pair button{cursor:ew-resize}
+#bay-menu .pair button{bottom:var(--apron)}
+#bay-menu .pair span{position:absolute;right:0;left:0;bottom:0;height:calc(-1*var(--apron));display:grid;place-items:center;font-family:var(--ruqaa);font-weight:700;font-size:clamp(1.7rem,3vw,3rem);color:#f7faf4}
+#bay-menu [aria-pressed=true] span{text-decoration:underline;text-decoration-color:#ff9c84;text-decoration-thickness:4px;text-underline-offset:.3em}
+
+.menu{display:grid;grid-template-columns:47vw 1fr;gap:0 5vw;padding:3rem 5vw 7rem;min-height:1250px;position:relative}
+.menu-head{grid-column:1}
+.menu-head p{font-size:1.75rem}
+#bay-menu{right:7vw;width:40vw;top:20rem;height:min(52vw,820px)}
+.list{grid-column:2;grid-row:1/3;padding-top:3.2rem;position:sticky;top:0;align-self:start}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.count button{background:none;border:0;border-bottom:2px solid var(--coral);padding:.2rem 0;cursor:pointer}
+.count button[hidden]{visibility:hidden;display:inline}
+.list h3{font-size:2.5rem;margin-top:1.4rem}
+.list dl>div{display:flex;justify-content:space-between;gap:1.5rem;padding:.42rem 0;border-bottom:1.5px solid #0e2f3840}
+dt{font-weight:600;font-size:1.72rem;line-height:1.2}
+dt small{display:block;font-weight:500;font-size:1.32rem}
+dd{font-weight:700;font-size:1.95rem;line-height:1.1}
+.sar{margin-top:.8rem;font-size:1.35rem}
+.list [hidden]{display:none}
+
+.grind{padding:3rem 0 5rem;position:relative}
+.grind-copy{display:flex;align-items:end;justify-content:space-between;gap:3rem;padding:0 5vw 1.8rem}
+.grind-copy h2{font-size:clamp(3rem,6.4vw,6.6rem)}
+.grind-copy p{max-width:21rem;padding-bottom:.8rem}
+.tray{position:relative;height:250px;background:#1d6d8c;border-block:10px solid #155672;box-shadow:0 12px 0 #0c3a4b40}
+.tray canvas{position:absolute}
+#grounds{inset:0;width:100%;height:100%}
+#loupe{width:290px;height:290px;top:-30px;margin-right:-145px;border-radius:50%;border:9px solid var(--coral);background:#e9efec;transition:right .5s cubic-bezier(.3,1.3,.5,1)}
+fieldset{border:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);margin-top:3rem}
+fieldset label{text-align:center;cursor:pointer;position:relative}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+fieldset span{display:inline-block;font-weight:600;font-size:1.7rem;padding:.4rem .5rem;border-bottom:4px solid transparent}
+fieldset input:checked+span{border-color:var(--coral);font-weight:700}
+fieldset input:focus-visible+span{outline:4px solid var(--coral);outline-offset:3px}
+.recipe{padding:1.2rem 5vw 0;text-align:center;min-height:4.5rem}
+
+.book{position:relative;min-height:940px;padding:4rem 5vw 0}
+.door{position:absolute;left:8vw;bottom:0;width:36vw;height:860px}
+.door canvas{position:absolute}
+.book-copy{width:43vw}
+.demo{font-weight:700;display:inline-block;background:var(--sea);color:#fff;padding:.3rem .9rem .4rem;margin:.4rem 0 1.6rem}
+.say{font-size:clamp(2rem,2.9vw,2.9rem);line-height:1.75}
+.say input,.say select{appearance:none;background:#ffffffb8;border:0;border-bottom:4px solid var(--coral);border-radius:0;font-weight:700;color:var(--sea);padding:0 .5rem;height:1.35em;line-height:1.2;cursor:pointer;max-width:100%}
+.say input{width:7.2em;cursor:text}
+.say input::placeholder{color:#3d6470;font-weight:500;opacity:1}
+form button{margin-top:1.6rem;background:#b8351f;color:#fff;border:0;border-bottom:7px solid #7d1f10;font-weight:700;font-size:1.8rem;padding:.55rem 2.2rem .7rem;cursor:pointer}
+form button:hover{background:#a52d19}
+form button:active{transform:translateY(4px);border-bottom-width:3px;margin-bottom:4px}
+output{display:block;margin-top:1.3rem;min-height:5rem;font-size:1.75rem;font-weight:600;max-width:32rem}
+
+footer{background:#0f4157;color:#eef6f5;padding:2.4rem 5vw 2.8rem;display:flex;flex-wrap:wrap;gap:.5rem 3rem;border-top:16px solid #c9d6d4}
+.made{font-weight:700}
+
+/* لوحة رقم البيت، تعد الوقت مع نزول الشمس */
+.plate{position:fixed;z-index:6;left:1.4rem;bottom:1.4rem;background:#0f5c86;color:#fff;border:3px solid #fff;outline:3px solid #0f5c86;padding:.15rem 1.1rem .4rem;text-align:center;line-height:1;pointer-events:none}
+.plate b{display:block;font-size:2.1rem;font-variant-numeric:tabular-nums}
+.plate span{font-size:1.2rem}
+
+@media (max-width:760px){
+  body{font-size:1.45rem}
+  .top{padding:1rem 20px}
+  .top nav{gap:1.5rem}
+  .hero{height:auto;min-height:0;padding-bottom:3.5rem}
+  .hero h1{position:static;padding:4.6rem 16px 0;font-size:35vw;line-height:1}
+  #bay-hero{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:3.6rem 0 0 30px;width:64vw;height:min(150vw,640px);float:left}
+  .hint{left:auto;right:16px;bottom:auto;top:calc(4.6rem + 35vw + 13.5rem);font-size:1.35rem;width:21vw}
+  .lead{position:static;clear:both;width:auto;padding:5rem 20px 0}
+  .menu{display:block;padding:2.5rem 20px 4rem;min-height:0}
+  #bay-menu{position:relative;right:auto;top:auto;width:calc(100% - 14px);margin:2.4rem 0 0;height:104vw}
+  .list{padding-top:4.8rem;position:static}
+  .grind{padding:2rem 0 3rem}
+  .grind-copy{display:block;padding:0 20px 1.8rem}
+  .tray{height:170px}
+  #loupe{width:190px;height:190px;top:-20px;margin-right:-95px;border-width:7px}
+  fieldset{margin-top:2rem}
+  fieldset span{font-size:1.35rem;padding:.4rem .1rem;line-height:1.1}
+  .recipe{padding-inline:20px}
+  .book{padding:2rem 20px 0}
+  .book-copy{width:auto}
+  .door{position:relative;left:auto;width:74vw;height:122vw;margin:2rem auto 0 0;margin-left:34px;margin-right:auto}
+  .book{display:flex;flex-direction:column-reverse}
+  .plate{left:.8rem;bottom:auto;top:.8rem;padding:.1rem .6rem .3rem}
+  .plate b{font-size:1.5rem}.plate span{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

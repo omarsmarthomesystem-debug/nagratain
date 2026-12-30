@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دار ردينة للعطور والعود</title>
+<meta name="description" content="ستة عطور من العود والورد والعنبر والمسك. اختر عطرك من النوتات التي تحبها.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23143f35'/%3E%3Cpath d='M12 4h8v5h-8zM9 11h14l3 4v13H6V15z' fill='%23f3dcd4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">إلى المحتوى</a>
+<header><nav aria-label="القائمة الرئيسية">
+  <ul><li><a href="#labels">العطور</a></li><li><a href="#notes">النوتات</a></li></ul>
+  <a class="brand" href="#home">دار ردينة</a>
+  <ul><li><a href="#wear">طريقة الاستعمال</a></li><li><a href="#order">الطلب</a></li></ul>
+</nav></header>
+<main id="main" tabindex="-1">
+<div id="home-view">
+  <div class="hero">
+    <h1><span>دار</span> <span>ردينة</span></h1>
+    <picture><img src="oud.webp" width="800" height="1000" alt="قارورة عود الخزانة: زجاج مثمّن وغطاء معدني مضلّع وبطاقة منقوشة"></picture>
+    <p class="a">ستة عطور من العود والورد والعنبر والمسك.</p>
+    <p class="b"><a href="#notes">اختر عطرك من النوتات</a></p>
+  </div>
+  <section class="pick" id="notes">
+    <h2>وش تحب تشمّ؟</h2>
+    <p class="sub">اختر نوتة أو أكثر، وتبقى ملوّنة البطاقات اللي فيها اختيارك.</p>
+    <div class="notes" role="group" aria-label="النوتات"></div>
+    <p class="say" role="status"></p>
+    <div class="sheet" id="labels"></div>
+  </section>
+  <section class="wear" id="wear">
+    <h2>العطر يتغيّر على البشرة</h2>
+    <div class="tri">
+      <div><h3>القمة</h3><p>أول ما ترش. حمضيات وأعشاب وتوابل، تطير خلال ربع ساعة تقريبًا. لا تحكم على العطر منها.</p></div>
+      <div><h3>القلب</h3><p>شخصية العطر نفسها، وتبان بعد ما تهدأ القمة. البس العطر ساعة قبل ما تقرر.</p></div>
+      <div><h3>القاعدة</h3><p>الخشب والعنبر والمسك، وهي اللي تبقى على القماش. رشّها على ثوب نظيف وبشرة مرطّبة، ولا تفركها.</p></div>
+    </div>
+  </section>
+</div>
+<div id="pf-view" class="pf" hidden></div>
+</main>
+<footer><a class="brand" href="#home">دار ردينة</a><p id="order">للطلب: افتح <a href="#labels">بطاقة العطر</a>، واختر الحجم، واترك اسمك ووسيلة التواصل.</p></footer>
+<script src="ornament.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>

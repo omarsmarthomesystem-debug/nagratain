@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ربع الحي: سباحة وطاولة وسلة</title>
+<meta name="description" content="نادي حي للسباحة وتنس الطاولة والسلة.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2bc0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%231c2bc0' d='M0 0h2v2H0z'/%3E%3Cpath fill='%23ff5a1f' d='M0 2A2 2 0 0 1 2 0v2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Kufam:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#jadwal">روح للجدول على طول</a>
+
+<header class="stage" id="top">
+  <div class="pin">
+    <div class="field">
+      <canvas id="op" role="img" aria-label="لوحة من دوائر وأرباع دوائر وخطوط ترسم سبّاح"></canvas>
+      <button class="hold" id="hold" type="button" aria-pressed="false">أوقف الحركة</button>
+    </div>
+    <div class="panel">
+      <nav aria-label="أقسام الصفحة">
+        <a href="#mabna">المبنى</a><a href="#jadwal">الجدول</a><a href="#ishtirak">الاشتراك</a><a href="#tajruba">سجّل</a>
+      </nav>
+      <h1>ربع<br>الحي</h1>
+      <p class="lede">نادي للسباحة والطاولة والسلة. تجيه مشي، وتلقى ربعك فيه.</p>
+      <div class="pick" role="group" aria-label="اختر الرياضة">
+        <button type="button" data-go="0" aria-pressed="true"><b>سباحة</b><i lang="hr" dir="ltr">plivanje</i></button>
+        <button type="button" data-go="1" aria-pressed="false"><b>طاولة</b><i lang="hr" dir="ltr">stolni tenis</i></button>
+        <button type="button" data-go="2" aria-pressed="false"><b>سلة</b><i lang="hr" dir="ltr">košarka</i></button>
+      </div>
+      <p class="now" id="now" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="mabna" id="mabna" aria-labelledby="h-mabna">
+  <div class="mabna-head">
+    <h2 id="h-mabna">ثلاث صالات<br>تحت سقف واحد</h2>
+    <p><span lang="hr" dir="ltr">Četvrt</span> بالكرواتي تعني «ربع»، وتعني «حي». من هنا جا الاسم، ومن ربع الدائرة جا المبنى.</p>
+  </div>
+  <div class="halls">
+    <figure class="h-pool">
+      <svg viewBox="0 0 600 420" aria-hidden="true">
+        <path fill="#f7f1e3" d="M0 420V360A360 360 0 0 1 360 0H600V420Z"/>
+        <g fill="none" stroke="#1c2bc0" stroke-width="22"><path d="M60 360A300 300 0 0 1 360 60H600"/><path d="M104 360A256 256 0 0 1 360 104H600"/><path d="M148 360A212 212 0 0 1 360 148H600"/></g>
+        <path fill="#ff9fb2" d="M181 300A179 179 0 0 1 360 181H600V300Z"/>
+        <circle cx="500" cy="241" r="34" fill="#ff5a1f"/>
+        <path fill="#111" d="M0 300H600V420H0z"/>
+        <path fill="#1c2bc0" d="M60 318H600V400H60z"/>
+        <g fill="#f7f1e3" id="lanes"></g>
+        <path fill="#ff5a1f" d="M262 200h16v100h-16zM206 200h72v12h-72zM222 246h56v12h-56z"/>
+      </svg>
+      <figcaption><h3>المسبح</h3><p>25 متر بست حارات. الموية 28 درجة صيف وشتا، وحوض ضحل للي توه يتعلم.</p></figcaption>
+    </figure>
+    <figure class="h-table">
+      <svg viewBox="0 0 360 420" aria-hidden="true">
+        <path fill="#ff5a1f" d="M0 90H360V420H0z"/>
+        <g fill="#111"><path d="M0 90A45 45 0 0 1 90 90zM90 90A45 45 0 0 1 180 90zM180 90A45 45 0 0 1 270 90zM270 90A45 45 0 0 1 360 90z"/></g>
+        <g fill="#f7f1e3"><path d="M20 90A25 25 0 0 1 70 90zM110 90A25 25 0 0 1 160 90zM200 90A25 25 0 0 1 250 90zM290 90A25 25 0 0 1 340 90z"/></g>
+        <g fill="#f7f1e3"><path d="M44 90h2v66h-2zM134 90h2v66h-2zM224 90h2v66h-2zM314 90h2v66h-2z"/><path d="M20 181a25 25 0 0 1 50 0zM110 181a25 25 0 0 1 50 0zM200 181a25 25 0 0 1 50 0zM290 181a25 25 0 0 1 50 0z"/></g>
+        <g fill="#1c2bc0"><path d="M30 300h300v14H30zM60 314h12v76H60zM288 314h12v76h-12z"/></g>
+        <path fill="#f7f1e3" d="M177 276h6v24h-6z"/><circle cx="236" cy="252" r="9" fill="#f7f1e3"/>
+        <path fill="#111" d="M0 390H360v30H0z"/>
+      </svg>
+      <figcaption><h3>الطاولات</h3><p>ثمان طاولات. المضارب والكور علينا.</p></figcaption>
+    </figure>
+    <figure class="h-court">
+      <svg viewBox="0 0 520 420" aria-hidden="true">
+        <path fill="#1c2bc0" d="M0 420V260A260 260 0 0 1 520 260V420Z"/>
+        <g fill="none" stroke="#f7f1e3" stroke-width="10"><path d="M30 390V260A230 230 0 0 1 490 260V390"/><path d="M60 390V260A200 200 0 0 1 460 260V390"/><path d="M90 390V260A170 170 0 0 1 430 260V390"/></g>
+        <path fill="#ff9fb2" d="M110 390V260A150 150 0 0 1 410 260V390Z"/>
+        <path fill="#111" d="M110 214h14v176h-14zM124 200h12v64h-12zM396 214h14v176h-14zM384 200h12v64h-12z"/>
+        <path fill="#ff5a1f" d="M136 250h44v8h-44zM340 250h44v8h-44z"/>
+        <g fill="#f7f1e3"><path d="M140 258h4v32h-4zM150 258h4v32h-4zM160 258h4v32h-4zM170 258h4v32h-4zM344 258h4v32h-4zM354 258h4v32h-4zM364 258h4v32h-4zM374 258h4v32h-4z"/></g>
+        <circle cx="236" cy="196" r="22" fill="#ff5a1f"/><path d="M214 196h44M236 174v44" stroke="#111" stroke-width="4"/>
+        <path fill="#111" d="M0 390H520v30H0z"/>
+      </svg>
+      <figcaption><h3>الملعب</h3><p>أرضية خشب بمقاس كامل. ينزل ارتفاع السلة إلى 2.60 متر في حصص الصغار.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="jadwal" id="jadwal" aria-labelledby="h-jadwal">
+  <div class="j-head">
+    <h2 id="h-jadwal">الجدول</h2>
+    <p class="hr" lang="hr" dir="ltr">raspored</p>
+    <form class="filters" id="filters">
+      <fieldset><legend>الرياضة</legend>
+        <label><input type="radio" name="sport" value="" checked><span>الكل</span></label>
+        <label><input type="radio" name="sport" value="0"><span>سباحة</span></label>
+        <label><input type="radio" name="sport" value="1"><span>طاولة</span></label>
+        <label><input type="radio" name="sport" value="2"><span>سلة</span></label>
+      </fieldset>
+      <fieldset><legend>العمر</legend>
+        <label><input type="radio" name="age" value="" checked><span>الكل</span></label>
+        <label><input type="radio" name="age" value="0"><span>7 إلى 12</span></label>
+        <label><input type="radio" name="age" value="1"><span>13 إلى 17</span></label>
+        <label><input type="radio" name="age" value="2"><span>18 وفوق</span></label>
+      </fieldset>
+      <fieldset><legend>لمين</legend>
+        <label><input type="radio" name="sex" value="" checked><span>الكل</span></label>
+        <label><input type="radio" name="sex" value="0"><span>رجال وأولاد</span></label>
+        <label><input type="radio" name="sex" value="1"><span>نساء وبنات</span></label>
+      </fieldset>
+    </form>
+  </div>
+  <p class="count" id="count" role="status"></p>
+  <div class="week" id="week"></div>
+</section>
+
+<section class="ishtirak" id="ishtirak" aria-labelledby="h-ish">
+  <form id="calc">
+    <h2 id="h-ish">احسبها قبل<br>لا تجي</h2>
+    <div class="step"><span id="l-ad">كبار <small>18 سنة وفوق</small></span>
+      <div class="stepper" role="group" aria-labelledby="l-ad"><button type="button" data-n="adults" data-d="-1" aria-label="نقّص واحد من الكبار">−</button><output id="adults">1</output><button type="button" data-n="adults" data-d="1" aria-label="زِد واحد من الكبار">+</button></div></div>
+    <div class="step"><span id="l-jr">صغار وناشئين <small>من 7 إلى 17</small></span>
+      <div class="stepper" role="group" aria-labelledby="l-jr"><button type="button" data-n="juniors" data-d="-1" aria-label="نقّص واحد من الصغار">−</button><output id="juniors">1</output><button type="button" data-n="juniors" data-d="1" aria-label="زِد واحد من الصغار">+</button></div></div>
+    <fieldset><legend>كم رياضة لكل واحد؟</legend>
+      <label><input type="radio" name="sports" value="1" checked><span>وحدة</span></label>
+      <label><input type="radio" name="sports" value="2"><span>ثنتين</span></label>
+      <label><input type="radio" name="sports" value="3"><span>الثلاث</span></label>
+    </fieldset>
+    <fieldset><legend>المدة</legend>
+      <label><input type="radio" name="months" value="1" checked><span>شهر</span></label>
+      <label><input type="radio" name="months" value="3"><span>3 شهور <small>خصم 10%</small></span></label>
+      <label><input type="radio" name="months" value="12"><span>سنة <small>خصم 20%</small></span></label>
+    </fieldset>
+  </form>
+  <div class="bill" aria-live="polite">
+    <p class="total"><span id="total"></span><small>ريال</small></p>
+    <dl id="lines"></dl>
+  </div>
+</section>
+
+<section class="tajruba" id="tajruba" aria-labelledby="h-taj">
+  <div>
+    <h2 id="h-taj">سجّل حصة تجربة</h2>
+    <form id="join" novalidate>
+      <label for="nm">الاسم</label>
+      <input id="nm" name="nm" autocomplete="off" maxlength="24" required aria-describedby="nm-e">
+      <p class="err" id="nm-e" role="alert"></p>
+      <label for="ses">الحصة</label>
+      <select id="ses" name="ses"></select>
+      <p class="hint">أو اضغط أي حصة في الجدول، وتجيك هنا.</p>
+      <button type="submit">اطبع بطاقتي</button>
+    </form>
+  </div>
+  <div class="card" id="card" tabindex="-1">
+    <svg id="cardart" viewBox="0 0 10 6" aria-hidden="true"></svg>
+    <div class="cardtxt"><p id="c-name">اسمك هنا</p><p id="c-ses">كل اسم يطلع له نقش يخصه</p><p class="stamp">بطاقة عضو</p><p id="c-note" role="status"></p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="band" id="band" aria-hidden="true"></svg>
+  <div class="foot">
+    <p class="big">ربع الحي</p>
+    <p>من السبت إلى الخميس 6 الصبح إلى 10:30 الليل.<br>الجمعة من 4 العصر.</p>
+    <p>سباحة وطاولة وسلة، لكل الأعمار.<br><a href="#top">ارجع فوق</a></p>
+  </div>
+</footer>
+<script src="op.js"></script>
+<script src="club.js"></script>
+</body>
+</html>

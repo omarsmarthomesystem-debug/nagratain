@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لونقولونقو | مطعم إيطالي عائلي</title>
+<meta name="description" content="مطعم إيطالي للعوايل، باستا وبيتزا وحلا.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D42B15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="8"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <filter id="cut-soft" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+  <filter id="cut-fine" x="-10%" y="-2%" width="120%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  <symbol id="tom-body" viewBox="0 0 600 520"><path d="M300 90C380 40 560 60 580 240 596 400 450 505 300 505 150 505 4 400 20 240 40 60 220 40 300 90Z"/></symbol>
+  <symbol id="tom-top" viewBox="0 0 600 520"><path fill="#17130F" d="M296 104C268 88 226 68 150 92 206 108 238 130 218 200 262 166 284 160 300 236 318 160 338 166 386 196 364 130 392 108 452 88 376 68 334 86 314 100 312 70 322 42 350 18L314 2C294 34 288 70 296 104Z"/><path fill="#FBF4E2" d="M66 262C66 186 108 132 168 126 122 160 102 204 98 268 94 292 66 292 66 262Z"/></symbol>
+</svg>
+
+<a class="skip" href="#menu">للمنيو على طول</a>
+<canvas id="rope" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <div class="ink red"></div>
+  <nav class="on" aria-label="أقسام الصفحة">
+    <b>لونقولونقو</b>
+    <span><a href="#menu">المنيو</a><a href="#order">طلبك</a><a href="#book">احجز</a></span>
+  </nav>
+  <button id="fork" type="button" aria-label="لفّ السباغيتي بالشوكة"></button>
+  <p class="tip on" id="tip" aria-hidden="true">امسك الشوكة<br>ولفّ</p>
+  <div class="hero-copy on">
+    <h1><span class="sr" lang="it">Lungolungo. </span>خيط واحد <br>يكفي العايلة.</h1>
+    <p>مطعم إيطالي للعوايل. الباستا نعجنها الصبح، والبيتزا على الحطب، وكل اللي في المطبخ حلال.</p>
+  </div>
+</header>
+
+<main>
+<section class="sun" id="sun">
+  <div class="ink sky"></div>
+  <svg class="tomato" viewBox="0 0 600 520" aria-hidden="true"><g filter="url(#cut-soft)"><use href="#tom-body" fill="#FFC914" x="-9" y="-7"/><use href="#tom-body" fill="#D42B15"/><use href="#tom-top"/></g></svg>
+  <svg class="sauce" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#D42B15" d="M0 46C90 8 190 8 290 40S500 78 610 40 820 4 930 38 1140 78 1250 42 1460 8 1600 44V301H0Z"/></svg>
+  <div class="sun-copy on">
+    <h2>الصلصة تصحى قبلنا.</h2>
+    <p>نحط الطماطم على النار بعد الفجر، ونقعد عندها خمس ساعات. ريحان وثوم وزيت زيتون. اللي يستعجلها يغسل المواعين.</p>
+  </div>
+</section>
+
+<div id="menu">
+  <div class="filters on" role="group" aria-label="صفّ المنيو">
+    <button type="button" data-f="all" aria-pressed="true">الكل</button>
+    <button type="button" data-f="pasta" aria-pressed="false">باستا</button>
+    <button type="button" data-f="pizza" aria-pressed="false">بيتزا</button>
+    <button type="button" data-f="dolci" aria-pressed="false">حلا</button>
+    <span id="shown" role="status"></span>
+  </div>
+
+  <section class="g pasta" id="pasta">
+    <div class="ink paper"></div>
+    <h2 class="huge on">باستا</h2>
+    <figure class="on">
+      <svg id="farf" viewBox="0 -170 800 760" aria-hidden="true"><defs><path id="fa" d="M70 520l-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20-32-20 32-20C230 40 330 150 400 226 470 150 570 40 730 40l32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20 32 20-32 20C570 520 470 410 400 334 330 410 230 520 70 520Z"/></defs><g filter="url(#cut)"><use href="#fa" fill="#17130F" x="13" y="12"/><use href="#fa" fill="#FFC914"/>
+        <g fill="#17130F"><path d="M392 262C300 236 220 196 120 176 216 214 300 262 392 270ZM392 290C290 300 200 330 110 372 214 346 300 318 392 298ZM408 262C500 236 580 196 680 176 584 214 500 262 408 270ZM408 290C510 300 600 330 690 372 586 346 500 318 408 298Z"/>
+        <path d="M368 214C388 240 412 240 432 214 422 262 422 300 432 348 412 322 388 322 368 348 378 300 378 262 368 214Z"/></g>
+        <g fill="none" stroke="#17130F" stroke-width="11" stroke-linecap="round"><path d="M392 226C380 120 340 20 262-60"/><path d="M410 226C430 110 480 0 566-90"/></g>
+        <circle cx="256" cy="-68" r="21" fill="#D42B15"/><circle cx="572" cy="-98" r="21" fill="#D42B15"/>
+      </g></svg>
+      <figcaption>«فارفالّا» بالإيطالي فراشة. ما ألّفنا شي.</figcaption>
+    </figure>
+    <ul class="dishes on"></ul>
+  </section>
+
+  <section class="g pizza" id="pizza">
+    <div class="ink black"></div>
+    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#cut)"><path fill="#FBF4E2" fill-rule="evenodd" d="M100 8A92 92 0 1 1 99 8ZM106 62A40 42 0 1 0 107 62Z"/><circle cx="110" cy="106" r="27" fill="#D42B15"/></g></svg>
+    <svg class="boat" viewBox="0 0 800 900" aria-hidden="true"><g filter="url(#cut)">
+      <path fill="#86C9E8" d="M418 36C470-18 560-10 610 30 540 66 470 74 418 44Z"/>
+      <path fill="#D42B15" d="M400 34 84 706C300 762 540 742 746 660Z"/>
+      <path fill="#FFC914" d="M408 52 108 690C160 706 176 650 214 700 250 760 280 690 322 716 372 748 392 700 440 712 500 726 520 672 570 690 624 704 640 640 724 646Z"/>
+      <g fill="#D42B15"><circle cx="352" cy="330" r="62"/><circle cx="496" cy="470" r="70"/><circle cx="284" cy="560" r="66"/><path d="M640 474a56 56 0 0 0-22 108l66-10Z"/></g>
+      <g fill="#17130F"><circle cx="336" cy="314" r="8"/><circle cx="370" cy="344" r="8"/><circle cx="480" cy="452" r="9"/><circle cx="516" cy="494" r="9"/><circle cx="268" cy="580" r="8"/><circle cx="304" cy="546" r="8"/></g>
+      <path fill="#17130F" fill-rule="evenodd" d="M420 184a30 30 0 1 1-1 0Zm2 18a13 13 0 1 0 1 0ZM404 588a32 32 0 1 1-1 0Zm2 19a14 14 0 1 0 1 0Z"/>
+      <path fill="#86C9E8" d="M560 590C590 560 640 570 660 606 620 628 580 624 560 590ZM352 440C340 470 356 500 392 508 400 474 388 448 352 440Z"/>
+      <path fill="#FBF4E2" d="M46 690C30 730 60 800 150 836 330 900 590 880 726 790 790 744 800 680 772 644 748 616 716 640 690 662 520 760 260 764 108 696 84 684 56 666 46 690Z"/>
+      <path fill="#17130F" d="M150 768C210 796 262 806 320 810 262 822 200 806 150 768ZM470 810C540 802 600 784 648 754 610 800 540 822 470 810Z"/>
+    </g></svg>
+    <svg class="sea" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#17130F" d="M0 0H1600V300H0Z"/></svg>
+    <div id="water"></div>
+    <h2 class="huge">بيتزا</h2>
+    <div class="col on">
+      <p class="say">العجينة تنام 48 ساعة، والفرن ما ينام. القمر اللي فوق زيتونة.</p>
+      <ul class="dishes"></ul>
+    </div>
+  </section>
+
+  <section class="g dolci" id="dolci">
+    <div class="ink yellow"></div>
+    <h2 class="huge on">حلا</h2>
+    <div class="lift on" aria-hidden="true">
+      <svg id="balloon" viewBox="0 0 600 520"><g filter="url(#cut)"><use href="#tom-body" fill="#FBF4E2" x="-12" y="8"/><use href="#tom-body" fill="#D42B15"/><use href="#tom-top"/></g></svg>
+      <svg id="cake" viewBox="20 10 390 330"></svg>
+    </div>
+    <div class="col on">
+      <p class="say">«تيراميسو» معناها ارفعني. فرفعناها.</p>
+      <ul class="dishes"></ul>
+    </div>
+  </section>
+</div>
+
+<section class="order" id="order">
+  <div class="ink sky"></div>
+  <h2 class="on">طلبك على الحبل.</h2>
+  <div class="wash on">
+    <svg class="hang sock" viewBox="0 0 260 420" aria-hidden="true"><g filter="url(#cut)"><path fill="#D42B15" d="M64 26 196 20C194 110 190 176 204 232 214 270 262 300 250 352 236 402 160 408 118 372 70 330 60 280 66 220Z"/><path fill="#FBF4E2" d="M64 60 195 54 194 86 64 92ZM64 120 193 114 193 146 65 152Z"/><path fill="#17130F" d="M206 238C216 272 262 300 250 352 240 388 200 398 164 392 158 350 176 330 206 318ZM66 226C96 230 122 262 112 300 104 322 92 330 86 332 66 298 62 262 66 226Z"/><path fill="#17130F" d="M84 0H100V52H84ZM160-2H176V50H160Z"/></g></svg>
+    <div class="hang ticket" id="ticket">
+      <div class="t-head"><span lang="it" dir="ltr">Comanda</span><span>طاولة 7</span></div>
+      <ul id="lines"></ul>
+      <p id="empty">الحبل فاضي.<br>علّق عليه شي من المنيو.</p>
+      <div class="sum"><span>المجموع</span><output id="total">0 ريال</output></div>
+      <p class="fine">شامل الضريبة.</p>
+      <button type="button" id="clear" hidden>فضّي الحبل</button>
+    </div>
+    <svg class="hang sheet" viewBox="0 0 260 440" aria-hidden="true"><g filter="url(#cut)"><path fill="#17130F" d="M40 30 236 26 240 424 44 430Z"/><path fill="#FFC914" d="M26 22C40 34 12 50 26 64S12 92 26 106 12 134 26 148 12 176 26 190 12 218 26 232 12 260 26 274 12 302 26 316 12 344 26 358 14 386 26 414L222 410C236 396 210 382 222 368S208 340 222 326 208 298 222 284 208 256 222 242 208 214 222 200 208 172 222 158 208 130 222 116 208 88 222 74 210 46 222 18Z"/><path fill="#17130F" d="M62-2H78V50H62ZM172-4H188V48H172Z"/></g></svg>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="ink red"></div>
+  <div class="book-head on"><h2>كم شوكة <br>نحط لكم؟</h2>
+  <p>كل ضيف بشوكته. الأخير بملعقة، لأنه للحين صغير.</p></div>
+  <form class="on" id="form">
+    <fieldset class="count"><legend>العدد</legend>
+      <button type="button" id="less" aria-label="ناقص واحد">−</button><output id="n" aria-live="polite">5</output><button type="button" id="more" aria-label="زيادة واحد">+</button>
+    </fieldset>
+    <fieldset class="days"><legend>اليوم</legend>
+      <label><input type="radio" name="day" value="الليلة" checked><span>الليلة</span></label>
+      <label><input type="radio" name="day" value="بكرة"><span>بكرة</span></label>
+      <label><input type="radio" name="day" value="الجمعة"><span>الجمعة</span></label>
+    </fieldset>
+    <label class="time" for="time">الساعة
+      <select id="time"><option>1:30 الظهر</option><option>7:00 مساءً</option><option selected>8:30 مساءً</option><option>10:00 مساءً</option></select>
+    </label>
+    <button class="go">احجز الطاولة</button>
+    <p id="done" role="status"></p>
+  </form>
+  <div class="family on" id="family" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer id="foot">
+  <div class="ink black"></div>
+  <p class="on">لونقولونقو، مطعم العايلة</p>
+  <a class="on" href="#top"><bdi lang="it">fine</bdi> يعني النهاية. ارجع لأول الخيط</a>
+</footer>
+
+<a class="stub" id="stub" href="#order" hidden><span id="stub-n"></span><b id="stub-t"></b></a>
+<script src="menu.js"></script>
+<script src="spaghetti.js"></script>
+</body>
+</html>

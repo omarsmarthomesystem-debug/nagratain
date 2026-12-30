@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قهوة الطيرمة، جدة البلد</title>
+<meta name="description" content="قهوة مختصة في جدة البلد.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef0ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232f8580' d='M3 3h26v26H3z'/%3E%3Cpath fill='%23f4f2ec' d='M7 7h8v18H7zM17 7h8v18h-8z'/%3E%3Cpath stroke='%232f8580' stroke-width='2' d='M7 11h18M7 16h18M7 21h18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Markazi+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">انتقل للمنيو</a>
+<div class="house">
+  <div class="wall" aria-hidden="true"><canvas id="wall"></canvas></div>
+
+  <header class="top">
+    <nav aria-label="أقسام الصفحة">
+      <a href="#menu">المنيو</a>
+      <a href="#grind">الطحنة</a>
+      <a href="#book">الحجز</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <h1 id="name"><span>قهوة</span>الطيرمة</h1>
+      <div class="bay" id="bay-hero" data-cols="2" data-paint="turq">
+        <div class="pair" data-scene="drip"><button type="button" aria-expanded="false" aria-label="الشباك الأيمن: افتحه أو قفله"></button></div>
+        <div class="pair" data-scene="cat"><button type="button" aria-expanded="false" aria-label="الشباك الأيسر: افتحه أو قفله"></button></div>
+      </div>
+      <p class="hint" id="hint">اسحب الضلفة<br>وشوف فين يروح الضو</p>
+      <div class="lead">
+        <p>الطيرمة هي الغرفة اللي فوق السطح في بيوت جدة القديمة. كانوا يطلعون لها يدوّرون الهوا، وإحنا نطلع لها عشان القهوة.</p>
+        <p class="hours">نفتح بعد صلاة العصر، ونقفل نص الليل.</p>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-h">
+      <div class="menu-head">
+        <h2 id="menu-h">المجلس</h2>
+        <p>كل شباك وراه شي. افتح اللي على بالك.</p>
+      </div>
+      <div class="bay" id="bay-menu" data-cols="3" data-paint="green" role="group" aria-label="تصفية المنيو">
+        <div class="pair" data-scene="hot" data-cat="hot"><button type="button" aria-pressed="false"><span>حار</span></button></div>
+        <div class="pair" data-scene="cold" data-cat="cold"><button type="button" aria-pressed="false"><span>بارد</span></button></div>
+        <div class="pair" data-scene="sweet" data-cat="sweet"><button type="button" aria-pressed="false"><span>حلى</span></button></div>
+      </div>
+      <div class="list">
+        <p class="count"><span id="count" role="status"></span> <button type="button" id="all">افتح الشبابيك كلها</button></p>
+        <div data-group="hot">
+          <h3>حار</h3>
+          <dl>
+            <div><dt>دلة قهوة سعودية<small>خولاني من جازان، هيل خفيف، تكفي اثنين</small></dt><dd>٢٤</dd></div>
+            <div><dt>فلتر اليوم<small>اسأل عن المحصول، يتغير كل أسبوع</small></dt><dd>١٨</dd></div>
+            <div><dt>كورتادو</dt><dd>١٤</dd></div>
+            <div><dt>فلات وايت</dt><dd>١٦</dd></div>
+            <div><dt>شاي عدني<small>حليب وهيل وقرنفل، يغلي على مهله</small></dt><dd>٩</dd></div>
+          </dl>
+        </div>
+        <div data-group="cold">
+          <h3>بارد</h3>
+          <dl>
+            <div><dt>كولد برو<small>منقوع من أمس العصر</small></dt><dd>١٨</dd></div>
+            <div><dt>كركديه بقشر برتقال</dt><dd>١٤</dd></div>
+            <div><dt>سوبيا بيضا<small>شعير وقرفة وهيل، مو بس لرمضان</small></dt><dd>١٢</dd></div>
+            <div><dt>إسبريسو على تمر هندي<small>حامض ومر، يا تحبه يا لأ</small></dt><dd>١٩</dd></div>
+          </dl>
+        </div>
+        <div data-group="sweet">
+          <h3>حلى</h3>
+          <dl>
+            <div><dt>لبنية<small>قطعتين، مع القهوة السعودية</small></dt><dd>٨</dd></div>
+            <div><dt>معمول تمر<small>حبتين، دافي</small></dt><dd>١٠</dd></div>
+            <div><dt>بسبوسة بالقشطة</dt><dd>١٢</dd></div>
+            <div><dt>كيكة هيل وليمون</dt><dd>١٦</dd></div>
+          </dl>
+        </div>
+        <p class="sar">الأسعار بالريال.</p>
+      </div>
+    </section>
+
+    <section class="grind" id="grind" aria-labelledby="grind-h">
+      <div class="grind-copy">
+        <h2 id="grind-h">نطحنها لك على إيش؟</h2>
+        <p>كيس ٢٥٠ غرام بـ ٦٤ ريال. قول لنا كيف تسويها في البيت ونضبط الطاحونة.</p>
+      </div>
+      <div class="tray">
+        <canvas id="grounds" aria-hidden="true"></canvas>
+        <canvas id="loupe" aria-hidden="true"></canvas>
+      </div>
+      <fieldset>
+        <legend class="vh">درجة الطحن</legend>
+        <label><input type="radio" name="g" value="0"><span>حبوب</span></label>
+        <label><input type="radio" name="g" value="1"><span>فرنش برس</span></label>
+        <label><input type="radio" name="g" value="2" checked><span>فلتر</span></label>
+        <label><input type="radio" name="g" value="3"><span>موكا</span></label>
+        <label><input type="radio" name="g" value="4"><span>تركي</span></label>
+      </fieldset>
+      <p class="recipe" id="recipe" role="status"></p>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-h">
+      <div class="door"><canvas id="door" aria-hidden="true"></canvas></div>
+      <div class="book-copy">
+        <h2 id="book-h">الدهليز</h2>
+        <form id="form">
+          <p class="say">
+            <label for="f-name">أنا</label>
+            <input id="f-name" name="name" required maxlength="24" autocomplete="off" placeholder="اسمك">،
+            <label for="f-n">أبغى طاولة لـ</label>
+            <select id="f-n" name="n"><option>واحد</option><option selected>اثنين</option><option>ثلاثة</option><option>أربعة</option></select>
+            <label for="f-day">يوم</label>
+            <select id="f-day" name="day"><option>الأربعاء</option><option selected>الخميس</option><option>الجمعة</option><option>السبت</option></select>
+            <label for="f-t">الساعة</label>
+            <select id="f-t" name="t"><option>٤:٣٠</option><option selected>٥:٣٠</option><option>٧:٠٠</option><option>٩:٠٠</option></select>
+            <label for="f-w">ونجلس</label>
+            <select id="f-w" name="w"><option>جنب الروشان</option><option>على الدكة</option><option>فوق في الطيرمة</option></select>.
+          </p>
+          <button type="submit">احجز الطاولة</button>
+          <output id="done" role="status"></output>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="made">قهوة الطيرمة، جدة البلد</p>
+    <p>نفتح بعد صلاة العصر، ونقفل نص الليل.</p>
+  </footer>
+
+  <div class="plate" aria-hidden="true"><b id="hour"></b><span id="when"></span></div>
+</div>
+<script src="roshan.js"></script>
+</body>
+</html>

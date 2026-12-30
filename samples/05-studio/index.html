@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>منور | عمارة وتصميم داخلي</title>
+<meta name="description" content="مكتب منور للعمارة والتصميم الداخلي. بيوت ومجالس ومقاهي ومباني عامة، نبدأ مخططها من مكان الضوء.">
+<link rel="icon" href="img/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطّى للمحتوى</a>
+<header class="rail">
+  <a class="logo" href="#top" aria-label="منور، الصفحة الأولى">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M1 1h38v38H1zM15 11v14h14V11z" fill="currentColor" fill-rule="evenodd"/></svg>
+    <span>منور<small lang="en" dir="ltr">Manwar</small></span>
+  </a>
+  <nav aria-label="القائمة">
+    <a href="#projects">المشاريع</a>
+    <a href="#studio">المكتب</a>
+    <a href="#start">ابدأ مشروعك</a>
+  </nav>
+  <ol class="index" aria-label="فهرس المشاريع"></ol>
+</header>
+
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero" id="top">
+      <a href="#project-court"><img src="img/court-a.webp" width="1280" height="800" fetchpriority="high" alt="فناء بيت فيه بركة مستطيلة وشجرة زيتون، وفوقه كتلة بيضا بارزة وشرائح خشب"></a>
+      <h1>نبدأ المخطط من مكان الضوء.</h1>
+      <p>عمارة وتصميم داخلي</p>
+    </section>
+
+    <section class="work" id="projects" aria-labelledby="work-h">
+      <div class="bar">
+        <h2 id="work-h">المشاريع</h2>
+        <div class="filter" role="group" aria-label="فلترة المشاريع"></div>
+      </div>
+      <ul class="grid"></ul>
+      <p class="sr" role="status" id="count"></p>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="st-h">
+      <h2 id="st-h">المكتب</h2>
+      <p class="big">المنور فتحة في قلب البيت، ينزل منها الضوء والهوا على الغرف اللي ما لها شارع. منها أخذنا الاسم، ومنها نبدأ كل مخطط.</p>
+      <dl class="stages">
+        <div><dt>الزيارة</dt><dd>نشوف الأرض أو المكان في أكثر من وقت من اليوم، ونسمع كيف تعيشون فيه.</dd><dd class="out">تستلم: كروكي الموقع وبرنامج المساحات</dd></div>
+        <div><dt>الفكرة</dt><dd>مخطط ومجسّم لاتجاه واحد مدروس، ونعدّل عليه معك لين يثبت.</dd><dd class="out">تستلم: المخططات الأولية والمشاهد</dd></div>
+        <div><dt>التفاصيل</dt><dd>الخامات والإضاءة والنجارة وكل لقاء بين مادة ومادة.</dd><dd class="out">تستلم: مخططات التنفيذ وجداول الكميات</dd></div>
+        <div><dt>الإشراف</dt><dd>نزور الموقع مع المقاول، ونراجع العينات قبل ما تتركّب.</dd><dd class="out">تستلم: تقرير بعد كل زيارة</dd></div>
+      </dl>
+    </section>
+
+    <section class="start" id="start" aria-labelledby="s-h">
+      <h2 id="s-h">ابدأ مشروعك</h2>
+      <form novalidate>
+        <div class="f"><label for="n">الاسم</label><input id="n" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="c">جوال أو بريد</label><input id="c" name="contact" dir="auto" required aria-describedby="c-h"><small id="c-h">نرد عليك من نفس الوسيلة.</small></div>
+        <fieldset class="f"><legend>نوع المشروع</legend>
+          <label><input type="radio" name="kind" value="house" required><span>بيت</span></label>
+          <label><input type="radio" name="kind" value="interior"><span>تصميم داخلي</span></label>
+          <label><input type="radio" name="kind" value="shop"><span>محل أو مقهى</span></label>
+          <label><input type="radio" name="kind" value="building"><span>مبنى</span></label>
+        </fieldset>
+        <div class="f half"><label for="city">المدينة</label><input id="city" name="city" autocomplete="address-level2" required></div>
+        <div class="f half"><label for="area">المساحة التقريبية بالمتر (اختياري)</label><input id="area" name="area" inputmode="numeric"></div>
+        <div class="f"><label for="m">كلّمنا عن المكان</label><textarea id="m" name="msg" rows="4" required></textarea></div>
+        <button>أرسل الطلب</button>
+        <p class="done" role="status"></p>
+      </form>
+    </section>
+  </div>
+  <article id="project" hidden></article>
+  <footer><span>منور للعمارة والتصميم الداخلي</span><span>التواصل من نموذج الطلب</span></footer>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
