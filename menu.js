@@ -29,3 +29,13 @@
     if (!box.contains(event.target)) close(false);
   });
 })();
+
+// Keep section links when switching languages.
+function syncLanguageLinks() {
+  const hash = location.hash;
+  for (const link of document.querySelectorAll('.language')) {
+    link.hash = document.getElementById(hash.slice(1)) ? hash : '';
+  }
+}
+syncLanguageLinks();
+addEventListener('hashchange', syncLanguageLinks);

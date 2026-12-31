@@ -88,7 +88,7 @@ function put(kind, p, s, col, o = {}) {
 const box = (...a) => put('box', ...a), cyl = (...a) => put('cyl', ...a), sph = (...a) => put('sph', ...a), wedge = (...a) => put('wedge', ...a);
 
 /* ---------- the street itself ---------- */
-const C = { white: '#fbfaf4', red: '#e8402f', sea: '#118f8a', mint: '#8fd9c4', pink: '#ffb3c4', blue: '#2746d8', sun: '#ffc629', wood: '#1d7a5f', leaf: '#3fa34d', glass: '#bfe7ef', dark: '#24305e', orange: '#ff7a2f', grey: '#c9cfd6', skin: '#f3d9b8' };
+const C = { white: '#fbfaf4', red: '#F2553D', sea: '#118f8a', mint: '#8fd9c4', pink: '#ffb3c4', blue: '#14213D', sun: '#F6B73C', wood: '#1d7a5f', leaf: '#3fa34d', glass: '#bfe7ef', dark: '#14213D', orange: '#ff7a2f', grey: '#c9cfd6', skin: '#f3d9b8' };
 const SIGN = [0, 0, 1400, 300], PHONE = [0, 320, 620, 1300], S1 = [640, 320, 1100, 260], S2 = [640, 600, 1100, 260], POST = [640, 880, 420, 560], CAL = [1080, 880, 560, 560];
 const T = 2048, uv = r => [r[0] / T, r[1] / T, r[2] / T, r[3] / T];
 
@@ -292,7 +292,16 @@ void main(){ vec2 f=gl_FragCoord.xy; vec3 c=sheet(f); vec3 s=vS.xyz/vS.w*.5+.5; 
   for(int i=0;i<3;i++){ vec3 e=uLamp[i]-vW; c+=vec3(1.,.66,.25)*uNight*.62/(1.+dot(e.xz,e.xz)*.42); }
   o=vec4(c,1); }`;
 const SKY_VS = COMMON + `void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1., gl_VertexID==2?3.:-1.); gl_Position=vec4(p,.9999,1.); }`;
-const SKY_FS = COMMON + PAPER + `out vec4 o; void main(){ o=vec4(sheet(gl_FragCoord.xy),1); }`;
+const SKY_FS = COMMON + PAPER + `
+uniform bool uCover;
+uniform vec2 uBounds;
+out vec4 o;
+void main(){
+  float y=gl_FragCoord.y/uDpr;
+  float gap=max(uBounds.x-y,y-uBounds.y);
+  float alpha=uCover ? 1.-smoothstep(12.,60.,gap) : 1.;
+  o=vec4(sheet(gl_FragCoord.xy),alpha);
+}`;
 const LINE_VS = COMMON + `
 layout(location=0) in vec3 a; layout(location=1) in vec3 b; layout(location=2) in vec3 piv; layout(location=3) in vec4 m; layout(location=4) in vec2 es; layout(location=5) in vec3 g;
 out float vE;
@@ -333,24 +342,25 @@ function setup() {
 }
 
 /* ---------- lettering, painted on a 2D canvas so Arabic joins correctly ---------- */
-const FACE = 'Rakkas, "Aref Ruqaa", "Traditional Arabic", serif', TEXT = 'Zain, "Segoe UI", sans-serif';
-function fit(txt, x, y, w, size, face) { do { g2.font = `${size}px ${face}`; size -= 4; } while (g2.measureText(txt).width > w && size > 24); g2.fillText(txt, x, y); }
+const en = document.documentElement.lang === 'en';
+const FACE = 'Alexandria,Tahoma,sans-serif', TEXT = 'Zain, "Segoe UI", sans-serif';
+function fit(txt, x, y, w, size, face) { do { g2.font = `700 ${size}px ${face}`; size -= 4; } while (g2.measureText(txt).width > w && size > 24); g2.fillText(txt, x, y); }
 function paint(name) {
-  Street.name = name; const n = name.trim() || 'محلك'; g2.direction = 'rtl'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  Street.name = name; const n = name.trim() || (en ? "Your shop" : 'محلك'); g2.direction = document.documentElement.dir; g2.textAlign = 'center'; g2.textBaseline = 'middle';
   const panel = (r, bg) => { g2.fillStyle = bg; g2.fillRect(...r); return [r[0] + r[2] / 2, r[1] + r[3] / 2]; };
   let [x, y] = panel(SIGN, C.blue); g2.strokeStyle = C.sun; g2.lineWidth = 9; g2.strokeRect(24, 24, 1352, 252); g2.fillStyle = C.sun; fit(n, x, y + 10, 1240, 220, FACE);
-  [x, y] = panel(S1, C.red); g2.fillStyle = '#fff'; fit('كل شي في مكانه', x, y + 8, 1000, 190, FACE);
-  [x, y] = panel(S2, C.red); g2.fillStyle = '#fff'; fit('الأوراق خلصت', x, y + 8, 1000, 200, FACE);
-  [x] = panel(CAL, '#ffffff'); g2.fillStyle = C.red; g2.fillRect(CAL[0], CAL[1], CAL[2], 120); g2.fillStyle = '#fff'; g2.font = `84px ${FACE}`; g2.fillText('المواعيد', x, CAL[1] + 64);
+  [x, y] = panel(S1, C.red); g2.fillStyle = C.dark; fit((en ? "All in order" : 'كل شي في مكانه'), x, y + 8, 1000, 190, FACE);
+  [x, y] = panel(S2, C.red); g2.fillStyle = C.dark; fit((en ? "Paperless" : 'الأوراق خلصت'), x, y + 8, 1000, 200, FACE);
+  [x] = panel(CAL, '#ffffff'); g2.fillStyle = C.red; g2.fillRect(CAL[0], CAL[1], CAL[2], 120); g2.fillStyle = C.dark; g2.font = `700 74px ${FACE}`; g2.fillText((en ? "Bookings" : 'المواعيد'), x, CAL[1] + 64);
   for (let i = 0; i < 20; i++) { const a = CAL[0] + 62 + i % 5 * 109, b = CAL[1] + 180 + (i / 5 | 0) * 100; g2.fillStyle = i % 4 === 1 ? C.sun : i % 7 === 3 ? C.mint : '#e6eaf2'; g2.fillRect(a - 40, b - 34, 80, 68); if (i < 9) { g2.strokeStyle = C.blue; g2.lineWidth = 9; g2.beginPath(); g2.moveTo(a - 20, b); g2.lineTo(a - 5, b + 16); g2.lineTo(a + 24, b - 18); g2.stroke(); } }
   // the shop's website, on the phone
   const [px, py, pw, ph] = PHONE; g2.save(); g2.beginPath(); g2.rect(px, py, pw, ph); g2.clip(); g2.fillStyle = '#fffdf6'; g2.fillRect(px, py, pw, ph);
   g2.fillStyle = C.red; g2.fillRect(px, py, pw, 470); g2.fillStyle = C.sun; g2.beginPath(); g2.arc(px + 130, py + 430, 210, 0, 7); g2.fill();
   g2.fillStyle = C.sea; g2.fillRect(px + 300, py + 250, 250, 220); for (let i = 0; i < 6; i++) { g2.fillStyle = i % 2 ? '#fff' : C.blue; g2.fillRect(px + 282 + i * 48, py + 210, 48, 62); } g2.fillStyle = '#ffe9a8'; g2.fillRect(px + 325, py + 305, 100, 100); g2.fillStyle = C.dark; g2.fillRect(px + 455, py + 305, 66, 165);
-  g2.fillStyle = '#fff'; fit(n, px + pw / 2, py + 120, pw - 90, 120, FACE);
-  g2.textAlign = 'right'; g2.fillStyle = C.dark; g2.font = `800 52px ${TEXT}`; g2.fillText('الجديد عندنا', px + pw - 44, py + 545);
-  ['#ffb3c4', '#8fd9c4', '#ffc629', '#ff7a2f'].forEach((c, i) => { const a = px + 44 + (1 - i % 2) * 276, b = py + 600 + (i / 2 | 0) * 262; g2.fillStyle = c; g2.fillRect(a, b, 256, 176); g2.fillStyle = [C.red, C.blue, C.sea, '#fff'][i]; if (i % 2) g2.fillRect(a + 88, b + 44, 80, 112); else { g2.beginPath(); g2.arc(a + 128, b + 92, 54, 0, 7); g2.fill(); } g2.fillStyle = C.dark; g2.fillRect(a + 116, b + 196, 140, 14); g2.fillStyle = '#b9c0d4'; g2.fillRect(a + 176, b + 220, 80, 12); });
-  g2.fillStyle = C.blue; g2.fillRect(px + 44, py + 1140, pw - 88, 112); g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.font = `800 58px ${TEXT}`; g2.fillText('اطلب الآن', px + pw / 2, py + 1198); g2.restore();
+  g2.fillStyle = C.dark; fit(n, px + pw / 2, py + 120, pw - 90, 120, FACE);
+  g2.textAlign = 'start'; g2.fillStyle = C.dark; g2.font = `800 52px ${TEXT}`; g2.fillText((en ? "What’s new" : 'الجديد عندنا'), en ? px + 44 : px + pw - 44, py + 545);
+  ['#ffb3c4', '#8fd9c4', '#F6B73C', '#ff7a2f'].forEach((c, i) => { const a = px + 44 + (1 - i % 2) * 276, b = py + 600 + (i / 2 | 0) * 262; g2.fillStyle = c; g2.fillRect(a, b, 256, 176); g2.fillStyle = [C.red, C.blue, C.sea, '#fff'][i]; if (i % 2) g2.fillRect(a + 88, b + 44, 80, 112); else { g2.beginPath(); g2.arc(a + 128, b + 92, 54, 0, 7); g2.fill(); } g2.fillStyle = C.dark; g2.fillRect(a + 116, b + 196, 140, 14); g2.fillStyle = '#b9c0d4'; g2.fillRect(a + 176, b + 220, 80, 12); });
+  g2.fillStyle = C.blue; g2.fillRect(px + 44, py + 1140, pw - 88, 112); g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.font = `800 58px ${TEXT}`; g2.fillText((en ? "Order now" : 'اطلب الآن'), px + pw / 2, py + 1198); g2.restore();
   gl.bindTexture(gl.TEXTURE_2D, map); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
 }
@@ -363,7 +373,7 @@ const lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 
 /* ---------- state ---------- */
 const st = { draw: [0, 0, 0], fill: [0, 0, 0], want: [0, 0, 0], night: 0, wantNight: 0, scroll: 0, yaw: 0, drag: 0, px: 0, py: 0, run: true };
-const DAY = ['#ffc629', '#ff9f8f', '#7fdcc8'].map(hex), NIGHT = ['#1b2a78', '#3a1f63', '#0f4a5c'].map(hex), PAPERC = hex('#f7f8f4'), INK = hex('#1e2f8a'), INKN = hex('#0c1340');
+const DAY = ['#F6B73C', '#ff9f8f', '#7fdcc8'].map(hex), NIGHT = ['#14213D', '#3a1f63', '#0f4a5c'].map(hex), PAPERC = hex('#f7f8f4'), INK = hex('#14213D'), INKN = hex('#101B32');
 const cams = [{ t: [-.8, 3.45, .4], y: .42, p: .17, w: 11, h: 9.7 }, { t: [-30.2, 2.75, 1.2], y: -.36, p: .2, w: 10.6, h: 8 }, { t: [-60, 3.6, .3], y: .38, p: .16, w: 9.6, h: 9.4 }];
 Street.want = (i, v) => { st.want[i] = Math.max(st.want[i], v); wake(); };
 Street.stage = () => st.fill[0] >= 1 ? 2 : st.draw[0] >= 1 ? 1 : 0;
@@ -389,15 +399,16 @@ function frame(now) {
   const busy = !calm || st.want.some((w, i) => (w > 0 && st.draw[i] < 1) || (w > 1 && st.fill[i] < 1)) || Math.abs(st.night - st.wantNight) > .01 || st.hold || Math.abs(st.yaw - st.px * .16) > .002;
   if (st.run && busy) raf = requestAnimationFrame(frame);
 }
+const captions = document.querySelectorAll('.stop .words');
 function render() {
   const dpr = Math.min(devicePixelRatio || 1, sharp), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr); if (!w || !h) return;
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  const s = Math.min(1.9999, Math.max(0, st.scroll)), i = s | 0, k = s - i < .002 ? 0 : ease(s - i), a = cams[i], b = cams[i + 1], tall = w / h < .95;
+  const s = Math.min(1.9999, Math.max(0, st.scroll)), i = s | 0, k = s - i < .002 ? 0 : ease(s - i), a = cams[i], b = cams[i + 1], tall = innerWidth <= 760 || w / h < .95;
   const M = q => lerp(a[q], b[q], k), tgt = a.t.map((v, j) => lerp(v, b.t[j], k)), yaw = M('y') + st.yaw, pitch = M('p') + st.py * .05, fov = .46;
-  const used = lerp(Street.used[i], Street.used[i + 1], k), boxW = tall ? .96 : .54, boxH = tall ? Math.max(.25, 1 - used) * .93 : .9, asp = w / h; // share of the screen the scene may use
+  const used = lerp(Street.used[i], Street.used[i + 1], k), boxW = tall ? .96 : .50, boxH = tall ? Math.max(.25, 1 - used) * .93 : .9, asp = w / h; // share of the screen the scene may use
   const dist = Math.max(M('h') / boxH / 2 / Math.tan(fov / 2), M('w') / boxW / 2 / Math.tan(fov / 2) / asp) * (1 + Math.sin(k * 3.1416) * .12);
   const eye = [tgt[0] + Math.sin(yaw) * Math.cos(pitch) * dist, tgt[1] + Math.sin(pitch) * dist, tgt[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
-  const f = 1 / Math.tan(fov / 2), n = 4, z = 160, offX = tall ? 0 : -.43, offY = tall ? -used : -.04;
+  const f = 1 / Math.tan(fov / 2), n = 4, z = 160, offX = tall ? 0 : en ? .43 : -.43, offY = tall ? -used : -.04;
   const VP = mul([f / asp, 0, 0, 0, 0, f, 0, 0, -offX, -offY, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0], look(eye, tgt));
   const L = norm([lerp(-.62, .5, st.night), 1, lerp(.62, .5, st.night)]), R = 10.5, sv = look([tgt[0] + L[0] * 30, L[1] * 30, 1 + L[2] * 30], [tgt[0], 0, 1]);
   const sun = mul([1 / R, 0, 0, 0, 0, 1 / R, 0, 0, 0, 0, -2 / 58, 0, 0, 0, -60 / 58, 1], sv);
@@ -413,7 +424,25 @@ function render() {
   use(prog.sky); gl.depthMask(false); gl.bindVertexArray(B.none); gl.drawArrays(gl.TRIANGLES, 0, 3); use(prog.floor); show(B.floor); gl.depthMask(true);
   u = use(prog.solid); gl.uniform1i(u.uPass, 0); show(B.mesh, cut[0], 19);
   gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); gl.uniform1i(u.uPass, 2); show(B.hull, cut[1], 19); gl.disable(gl.CULL_FACE);
-  use(prog.line); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); show(B.line, cut[2], 18); gl.depthMask(true); gl.activeTexture(gl.TEXTURE0);
+  use(prog.line); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); show(B.line, cut[2], 18);
+  // Restore the animated paper behind moving phone captions, feathering outside the text.
+  if (innerWidth <= 760) {
+    const top = canvas.getBoundingClientRect().top;
+    for (const caption of captions) {
+      const rect = caption.getBoundingClientRect();
+      // WebGL measures from the bottom of the canvas.
+      const low = h / dpr - (rect.bottom - top), high = h / dpr - (rect.top - top);
+      if (high < -60 || low > h / dpr + 60) continue;
+      gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(prog.sky.p);
+      gl.uniform1i(prog.sky.u.uCover, 1);
+      gl.uniform2f(prog.sky.u.uBounds, low, high);
+      gl.bindVertexArray(B.none);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1i(prog.sky.u.uCover, 0);
+    }
+  }
+  gl.depthMask(true); gl.activeTexture(gl.TEXTURE0);
 }
 Street.render = render; Street.state = st;
 

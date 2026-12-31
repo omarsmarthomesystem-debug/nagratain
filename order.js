@@ -1,4 +1,5 @@
 (() => {
+  const en = document.documentElement.lang === 'en';
   const form = document.querySelector('#order');
   const steps = [...form.querySelectorAll('.step')];
   const back = form.querySelector('#back');
@@ -22,7 +23,7 @@
   form.addEventListener('input', ({target}) => {
     clearError();
     if (target.name === 'activity') {
-      other.required = target.value === 'غيره';
+      other.required = target.value === (en ? "Other" : 'غيره');
       other.parentElement.hidden = !other.required;
     }
     if (target.name === 'assets' && target.checked) {
@@ -38,9 +39,9 @@
       current.querySelector('.chips input'));
     if (!missing) return true;
     error.textContent = {
-      customer:'اكتب اسمك عشان نكمل.', activity:'اختر نوع نشاطك.', other:'اكتب نوع نشاطك.',
-      needs:'اختر وش تحتاج، أو اختر «مو متأكد».', goal:'اكتب أهم شي تبغاه من المشروع.',
-      assets:'اختر وش عندك، أو اختر «ولا شي».', when:'اختر موعد أو «ما عندي موعد».'
+      customer:(en ? "Enter your name to continue." : 'اكتب اسمك عشان نكمل.'), activity:(en ? "Choose your business type." : 'اختر نوع نشاطك.'), other:(en ? "Tell us what you do." : 'اكتب نوع نشاطك.'),
+      needs:(en ? "Pick a service or choose “Not sure yet”." : 'اختر وش تحتاج، أو اختر «مو متأكد».'), goal:(en ? "Tell us what you want the project to do." : 'اكتب أهم شي تبغاه من المشروع.'),
+      assets:(en ? "Select what you have or choose “None yet”." : 'اختر وش عندك، أو اختر «ولا شي».'), when:(en ? "Choose a timeframe or select “No deadline”." : 'اختر موعد أو «ما عندي موعد».')
     }[missing.name];
     missing.setAttribute('aria-invalid','true');
     missing.setAttribute('aria-describedby','error');
@@ -51,17 +52,17 @@
   function review() {
     const data = new FormData(form);
     const rows = [
-      ['الاسم', fields.customer.value.trim()],
-      ['النشاط', other.required ? other.value.trim() : data.get('activity')],
-      ['المطلوب', data.getAll('needs').join('، ')],
-      ['أهم شي', fields.goal.value.trim()],
-      ['الموجود', data.getAll('assets').join('، ')],
-      ['الموعد', data.get('when')],
-      ['الميزانية', fields.budget.value.trim()]
+      [(en ? "Name" : 'الاسم'), fields.customer.value.trim()],
+      [(en ? "Business" : 'النشاط'), other.required ? other.value.trim() : data.get('activity')],
+      [(en ? "Services" : 'المطلوب'), data.getAll('needs').join((en ? ", " : '، '))],
+      [(en ? "Main goal" : 'أهم شي'), fields.goal.value.trim()],
+      [(en ? "Available materials" : 'الموجود'), data.getAll('assets').join((en ? ", " : '، '))],
+      [(en ? "Timing" : 'الموعد'), data.get('when')],
+      [(en ? "Budget" : 'الميزانية'), fields.budget.value.trim()]
     ];
     const summary = form.querySelector('dl');
     summary.replaceChildren();
-    const lines = ['السلام عليكم، أبغى أطلب مشروع.'];
+    const lines = [(en ? "Hi Nagratain, I’d like to start a project." : 'السلام عليكم، أبغى أطلب مشروع.')];
     for (const [label,value] of rows) {
       if (!value) continue;
       const term = document.createElement('dt');
@@ -83,8 +84,8 @@
     back.hidden = step === 0;
     next.hidden = last;
     send.hidden = !last;
-    next.firstElementChild.textContent = step === 5 ? 'راجع طلبك' : 'التالي';
-    form.querySelector('.progress span').textContent = last ? 'الملخص' : 'السؤال ' + (step+1) + ' من 6';
+    next.firstElementChild.textContent = step === 5 ? (en ? "Review request" : 'راجع طلبك') : (en ? "Next" : 'التالي');
+    form.querySelector('.progress span').textContent = last ? (en ? "Summary" : 'الملخص') : (en ? "Question " : 'السؤال ') + (step+1) + (en ? " of 6" : ' من 6');
     form.querySelector('progress').value = Math.min(step+1,6);
     if (last) review();
     else send.removeAttribute('href');

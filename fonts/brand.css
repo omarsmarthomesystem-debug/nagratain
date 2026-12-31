@@ -1,0 +1,33 @@
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(UMBCrPdDqW66y0Y2usFeQCH18mulUxBvI9ocSabH.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Zain';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(syk8-y9lm7soANI.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Zain';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(sykz-y9lm7soOG7otSo.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Zain';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(sykz-y9lm7soOHLrtSo.ttf) format('truetype');
+}
+
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo svg{display:block;width:clamp(120px,15vw,164px);height:auto}
+footer .logo svg{width:194px}
+@media(max-width:480px){.logo svg{width:clamp(100px,31vw,130px)}}

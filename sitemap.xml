@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nagratain.com/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/websites.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/stores.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/apps.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/systems.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/about.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/contact.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/software.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/privacy.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nagratain.com/order.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://nagratain.com/</loc></url>
+  <url><loc>https://nagratain.com/websites.html</loc></url>
+  <url><loc>https://nagratain.com/stores.html</loc></url>
+  <url><loc>https://nagratain.com/apps.html</loc></url>
+  <url><loc>https://nagratain.com/systems.html</loc></url>
+  <url><loc>https://nagratain.com/design.html</loc></url>
+  <url><loc>https://nagratain.com/about.html</loc></url>
+  <url><loc>https://nagratain.com/contact.html</loc></url>
+  <url><loc>https://nagratain.com/software.html</loc></url>
+  <url><loc>https://nagratain.com/privacy.html</loc></url>
+  <url><loc>https://nagratain.com/order.html</loc></url>
+  <url><loc>https://nagratain.com/en/</loc></url>
+  <url><loc>https://nagratain.com/en/websites.html</loc></url>
+  <url><loc>https://nagratain.com/en/stores.html</loc></url>
+  <url><loc>https://nagratain.com/en/apps.html</loc></url>
+  <url><loc>https://nagratain.com/en/systems.html</loc></url>
+  <url><loc>https://nagratain.com/en/design.html</loc></url>
+  <url><loc>https://nagratain.com/en/about.html</loc></url>
+  <url><loc>https://nagratain.com/en/contact.html</loc></url>
+  <url><loc>https://nagratain.com/en/software.html</loc></url>
+  <url><loc>https://nagratain.com/en/privacy.html</loc></url>
+  <url><loc>https://nagratain.com/en/order.html</loc></url>
 </urlset>
