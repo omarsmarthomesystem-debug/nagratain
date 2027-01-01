@@ -1,6 +1,7 @@
 :root{--ink:#14292f;--mid:#52666b;--pale:#e3eaea;--line:#b9c6c7;--teal:#0f5a63;--g:clamp(20px,5vw,84px);--h:"Markazi Text",serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+.demo{position:sticky;top:0;z-index:8;background:var(--ink);color:#fff;text-align:center;font-size:15px;line-height:1.6;padding:9px var(--g)}
 body{margin:0;font:400 16px/1.85 Almarai,sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3,p,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
 h2{font:500 clamp(42px,4.7vw,76px)/1 var(--h);letter-spacing:0;text-wrap:balance}

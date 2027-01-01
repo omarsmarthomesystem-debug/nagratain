@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>برحة | مساكن شمال الرياض</title>
-<meta name="description" content="ثمان وأربعون شقة حول فناء مشجّر في شمال الرياض. المخططات والمساحات والأسعار.">
+<title>برحة | نموذج موقع عقاري، ليس إعلانًا</title>
+<meta name="description" content="نموذج لتجربة برمجة موقع عقاري. المشروع والوحدات والأسعار وهمية، وليس إعلانًا عن عقار.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Markazi+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#story">انتقل للمحتوى</a>
+<p class="demo" role="note"><b>ليس إعلانًا عن عقار.</b> المشروع والأسعار وهمية، والصفحة لتجربة برمجة موقع عقاري.</p>
 <header class="cover" id="top">
   <img src="img/cover.webp" alt="مبنى سكني من خمسة طوابق بحجر فاتح وشرفات عميقة وشاشات خشبية، أمامه نخيل" width="1600" height="1000">
   <h1>برحة</h1>
@@ -34,7 +35,7 @@
 <figure class="full"><img src="img/court.webp" alt="الفناء الداخلي: قناة ماء بين حوضين مزروعين وأشجار ظل، وحوله أربعة طوابق من الممرات المفتوحة" width="1440" height="900" loading="lazy">
   <figcaption><dl><div><dt>الفناء</dt><dd>23 × 25 م</dd></div><div><dt>الشقق</dt><dd>48، في أربعة أدوار</dd></div><div><dt>في كل دور</dt><dd>12 شقة ومصعدان</dd></div><div><dt>الدور الأرضي</dt><dd>مدخل وقاعة جلوس ونادٍ رياضي</dd></div></dl></figcaption></figure>
 <section class="plans" id="plans"><div class="head"><h2>أربعة مخططات</h2><p>مرسومة هنا بمقياس واحد، لتقارن الحجم بعينك. العمق ثابت 11 مترًا، والعرض هو الذي يتغير.</p></div><div id="types"></div></section>
-<section class="units" id="units"><div class="head"><h2>ابحث عن وحدتك</h2></div>
+<section class="units" id="units"><div class="head"><h2>ابحث عن وحدتك</h2><p>الوحدات والأسعار وهمية، للتجربة فقط.</p></div>
   <form id="filter" aria-label="تصفية الوحدات">
     <fieldset><legend>غرف النوم</legend><div class="seg" id="beds"></div></fieldset>
     <label>المساحة من <output id="min-v"></output><input type="range" id="min" min="70" max="205" step="5" value="70" aria-label="أقل مساحة داخلية بالمتر المربع"></label>
@@ -47,11 +48,11 @@
 <section class="finish" id="finish"><figure><img src="img/inside.webp" alt="صالة معيشة بأرضية حجرية وجدار خشب بلوط، ونافذة بعرض الغرفة تفتح على شرفة" width="1440" height="900" loading="lazy"><figcaption>صالة المعيشة في شقة ثلاث غرف. الأثاث للتوضيح ولا يشمله السعر.</figcaption></figure>
   <div class="spec"><h2>ما تستلمه</h2><dl><div><dt>الأرضيات</dt><dd>بلاط حجري 120 × 60 في المعيشة، وخشب هندسي في غرف النوم.</dd></div><div><dt>النوافذ</dt><dd>زجاج مزدوج عاكس للحرارة بإطار ألمنيوم معزول.</dd></div><div><dt>المطبخ</dt><dd>خزائن وسطح ومغسلة وشفاط. الأجهزة الباقية على المالك.</dd></div><div><dt>التكييف</dt><dd>مخفي، وكل غرفة لها تحكم مستقل.</dd></div><div><dt>المواقف</dt><dd>موقف واحد للشقق من غرفة وغرفتين، وموقفان للأكبر، في القبو.</dd></div><div><dt>المصعد والممرات</dt><dd>عرض الممر متران، والأبواب تسمح بمرور كرسي متحرك.</dd></div></dl></div>
 </section>
-<section class="visit" id="visit"><div><h2>اطلب معاينة</h2><p>اختر الوحدة والوقت الأنسب لك. التواصل من نموذج الطلب.</p></div>
+<section class="visit" id="visit"><div><h2>اطلب معاينة</h2><p>هذا نموذج للتجربة، ولا يُرسل أي طلب. العقار وهمي ولا توجد معاينة.</p></div>
   <form id="form" novalidate><label>الاسم<input name="name" autocomplete="name" required></label><label>رقم الجوال<input name="tel" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" required></label><label>الوحدة<select name="unit"></select></label><label>الوقت الأنسب<select name="time"><option>صباحًا، 9 إلى 12</option><option>عصرًا، 4 إلى 7</option><option>مساءً، 7 إلى 9</option></select></label><p class="err" role="alert"></p><button>أرسل الطلب</button><p class="done" role="status"></p></form>
 </section>
 </main>
-<footer><a href="#top">برحة</a><p>المساحات محسوبة إلى محاور الجدران، والشرفة تُحسب منفصلة. الأسعار بالريال السعودي ولا تشمل ضريبة التصرفات العقارية.</p></footer>
+<footer><a href="#top">برحة</a><p>هذه الصفحة ليست إعلانًا عن عقار. «برحة» مشروع وهمي، ومساحاته وأسعاره غير حقيقية، والغرض منها تجربة برمجة موقع عقاري. من أعمال نقرتين.</p></footer>
 <noscript><p style="padding:2rem">المخططات وقائمة الوحدات تحتاج إلى JavaScript.</p></noscript>
 <script src="plans.js"></script>
 <script src="app.js"></script>
